@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useProximitySnap } from '../hooks/useProximitySnap';
+import { getConnectedAssetUrl } from '../assets/images';
 import rootsVideo from '../assets/Videos Inspiration/OUR ROOTS.mp4';
 import namesVideo from '../assets/Videos Inspiration/THE NAMES WE CARRY.mp4';
 import timberVideo from '../assets/Videos Inspiration/THE DEVOTION THAT TAKES WOOD FURTHER.mp4';
 import rootsImage from '../assets/Inspiration Images/A BEGINNING WE CARRY WITH US.webp';
 import enduringImage from '../assets/Inspiration Images/INSPIRED BY WHAT ENDURES.webp';
-import rusticBalconyHouseImage from '../assets/Inspiration Images/Monochrome Sketch of a Rustic Balcony House.png';
+import rusticBalconyHouseImage from '../assets/Inspiration Images/Monochrome Sketch of a Rustic Balcony House.webp';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import type { SitePage } from './Navbar';
 
@@ -119,19 +120,19 @@ export const InspirationPage: React.FC<InspirationPageProps> = ({
   return (
   <main className="w-full bg-white text-[#171717]">
     <InspirationVideoSection
-      video={rootsVideo}
+      video={getConnectedAssetUrl('Inspiration/Videos/OUR ROOTS.mp4', rootsVideo)}
       title="OUR ROOTS"
       subtitle="The Lineage of the Atelier"
     />
     <InspirationStorySection
       title="A BEGINNING WE CARRY WITH US"
       description="Our story begins in Bulaq, Cairo, where Mostafa, our founder's father, spent a lifetime shaping wood by hand, with care and dedication that never left us. Today, that same spirit guides TRIANGLE WOOD, in the way we work with natural timber and the care we put into every floor we create."
-      image={rootsImage}
+      image={getConnectedAssetUrl('Inspiration/Images/A BEGINNING WE CARRY WITH US.webp', rootsImage)}
       imageAlt="Illustration of a craftsman shaping wood by hand"
       onOpenSampleModal={onOpenSampleModal}
     />
     <InspirationVideoSection
-      video={namesVideo}
+      video={getConnectedAssetUrl('Inspiration/Videos/THE NAMES WE CARRY.mp4', namesVideo)}
       title="THE NAMES WE CARRY"
       subtitle="Inspired by the language, places and legacy of Ancient Egypt."
     >
@@ -144,19 +145,25 @@ export const InspirationPage: React.FC<InspirationPageProps> = ({
     <InspirationStorySection
       title="INSPIRED BY WHAT ENDURES"
       description="There is something about the beauty of ancient Egypt that has always stayed with us — the care of its craftsmen, the patience behind every detail and the desire to create things that stand the test of time. It is a spirit we share as a team at TRIANGLE WOOD, and one we love to bring into every detail of our work, even in the names and natural character of the woods we choose."
-      image={enduringImage}
+      image={getConnectedAssetUrl('Inspiration/Images/INSPIRED BY WHAT ENDURES.webp', enduringImage)}
       imageAlt="Illustration inspired by the architecture and hieroglyphs of ancient Egypt"
       onOpenSampleModal={onOpenSampleModal}
     />
     <InspirationVideoSection
-      video={timberVideo}
+      video={getConnectedAssetUrl(
+        'Inspiration/Videos/THE DEVOTION THAT TAKES WOOD FURTHER.mp4',
+        timberVideo,
+      )}
       title="THE DEVOTION THAT TAKES WOOD FURTHER"
       subtitle="Timber Solutions"
     />
     <InspirationStorySection
       title="WHERE OUR LOVE FOR TIMBER TAKES US"
       description="Our love for timber has always taken us further, beyond the floor and into the spaces around us, inspiring us to create pergolas, bridges, staircases, outdoor seating, timber houses and much more, because we believe that wherever life meets architecture, there is a place for wood."
-      image={rusticBalconyHouseImage}
+      image={getConnectedAssetUrl(
+        'Inspiration/Images/Monochrome Sketch of a Rustic Balcony House.webp',
+        rusticBalconyHouseImage,
+      )}
       imageAlt="Monochrome sketch of a rustic balcony house"
       onOpenSampleModal={onOpenSampleModal}
     />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import type { SitePage } from './Navbar';
 import { useProximitySnap } from '../hooks/useProximitySnap';
+import { getConnectedAssetUrl } from '../assets/images';
 import homeVideo from '../assets/website-video-optimized.mp4';
 import woodNextToLogo from '../assets/Home Images/WOOD NEXT TO TITLE LOGO NO BACKGROUND.webp';
 import homePageLogo from '../assets/Trianglwood.png';
@@ -18,7 +19,7 @@ import grainVideo from '../assets/Videos/EVERY GRAIN HAS A STORY.mp4';
 import lifeVideo from '../assets/Videos/FOR THE LIFE YOU LIVE.mp4';
 import precisionImage from '../assets/Home Images/PRECISION IN EVERY FIT.webp';
 import balanceImage from '../assets/Home Images/BALANCE IN EVERY LAYER.webp';
-import connectionImage from '../assets/Home Images/A CONNECTION YOU CAN TRUST.jpg';
+import connectionImage from '../assets/Home Images/A CONNECTION YOU CAN TRUST.webp';
 import togetherImage from '../assets/Home Images/MADE TO COME TOGETHER.webp';
 import continuousImage from '../assets/Home Images/ONE CONTINUOUS SURFACE.webp';
 import finishImage from '../assets/Home Images/A FINISH MADE WITH CARE.webp';
@@ -54,9 +55,9 @@ const clickSystemStories: HomeStory[] = [
     title: 'PRECISION IN EVERY FIT',
     description:
       'Every plank is carefully machined to meet the next with accuracy, creating a beautifully aligned floor where every detail finds its place.',
-    video: precisionVideo,
-    imageVideo: onePlankLineArtVideo,
-    image: precisionImage,
+    video: getConnectedAssetUrl('Home/Videos/VIDEO PRECISION IN EVERY FIT.mp4', precisionVideo),
+    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO ONE PLANK LINE ART.mp4', onePlankLineArtVideo),
+    image: getConnectedAssetUrl('Home/Images/PRECISION IN EVERY FIT.webp', precisionImage),
     imageAlt: 'Precision-machined engineered wood floorboards',
     logo: clickSystemLogo,
   },
@@ -64,9 +65,9 @@ const clickSystemStories: HomeStory[] = [
     title: 'BALANCE IN EVERY LAYER',
     description:
       "Wood has a natural character and movement. By arranging each layer in alternating grain directions, we create a carefully balanced construction that helps maintain the floor's dimensional stability over time.",
-    video: balanceVideo,
-    imageVideo: clickSystemLineArtVideo,
-    image: balanceImage,
+    video: getConnectedAssetUrl('Home/Videos/BALANCE IN EVERY LAYER.mp4', balanceVideo),
+    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO CLICK SYSTEM LINE ART.mp4', clickSystemLineArtVideo),
+    image: getConnectedAssetUrl('Home/Images/BALANCE IN EVERY LAYER.webp', balanceImage),
     imageAlt: 'Engineered wood layers arranged for stability',
     logo: clickSystemLogo,
   },
@@ -74,9 +75,9 @@ const clickSystemStories: HomeStory[] = [
     title: 'A CONNECTION YOU CAN TRUST',
     description:
       'The TRIANGLE WOOD Click System™ brings each board securely together, creating a dependable connection designed to stay beautifully in place.',
-    video: connectionVideo,
-    imageVideo: fingersClickVideo,
-    image: connectionImage,
+    video: getConnectedAssetUrl('Home/Videos/A CONNECTION YOU CAN TRUST.mp4', connectionVideo),
+    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO FINGERS CLICK.mp4', fingersClickVideo),
+    image: getConnectedAssetUrl('Home/Images/A CONNECTION YOU CAN TRUST.webp', connectionImage),
     imageAlt: 'Wood flooring boards arranged to show their connection',
     logo: clickSystemLogo,
   },
@@ -84,9 +85,9 @@ const clickSystemStories: HomeStory[] = [
     title: 'MADE TO COME TOGETHER',
     description:
       'Thoughtfully engineered profiles make installation smoother and more consistent, allowing each plank to find its place with ease.',
-    video: togetherVideo,
-    imageVideo: clockLineArtVideo,
-    image: togetherImage,
+    video: getConnectedAssetUrl('Home/Videos/MADE TO COME TOGETHER.mp4', togetherVideo),
+    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO CLOCK LINE ART.mp4', clockLineArtVideo),
+    image: getConnectedAssetUrl('Home/Images/MADE TO COME TOGETHER.webp', togetherImage),
     imageAlt: 'Engineered wood flooring during installation',
     logo: clickSystemLogo,
   },
@@ -94,9 +95,9 @@ const clickSystemStories: HomeStory[] = [
     title: 'ONE CONTINUOUS SURFACE',
     description:
       'As each plank meets the next, individual pieces become one harmonious surface, bringing a natural sense of flow and continuity to your space.',
-    video: continuousVideo,
-    imageVideo: solidSurfaceLineArtVideo,
-    image: continuousImage,
+    video: getConnectedAssetUrl('Home/Videos/ONE CONTINUOUS SURFACE.mp4', continuousVideo),
+    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO ONE SOLID SURFACE LINE ART.mp4', solidSurfaceLineArtVideo),
+    image: getConnectedAssetUrl('Home/Images/ONE CONTINUOUS SURFACE.webp', continuousImage),
     imageAlt: 'A continuous surface of engineered wood floorboards',
     logo: clickSystemLogo,
   },
@@ -107,8 +108,8 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'A FINISH\nMADE WITH CARE',
     description:
       'We give every floor the attention it deserves, using European UV curing technology to create the smooth, consistent finish of TRIANGLE WOOD UV Surface™.',
-    video: finishVideo,
-    image: finishImage,
+    video: getConnectedAssetUrl('Home/Videos/A FINISH MADE WITH CARE.mp4', finishVideo),
+    image: getConnectedAssetUrl('Home/Images/A FINISH MADE WITH CARE.webp', finishImage),
     imageAlt: 'Wood flooring treated by a UV finishing machine',
     logo: uvSurfaceLogo,
   },
@@ -116,8 +117,8 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'BEAUTY THAT LASTS',
     description:
       "We want you to enjoy the beauty of your wood for years to come, and that's why TRIANGLE WOOD UV Surface™ gives it the care and protection it deserves.",
-    video: beautyVideo,
-    image: beautyImage,
+    video: getConnectedAssetUrl('Home/Videos/BEAUTY THAT LASTS.mp4', beautyVideo),
+    image: getConnectedAssetUrl('Home/Images/BEAUTY THAT LASTS.webp', beautyImage),
     imageAlt: 'UV-cured finish applied to a wood floor',
     logo: uvSurfaceLogo,
   },
@@ -125,8 +126,8 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'EVERY GRAIN HAS A STORY',
     description:
       'It is the natural color, the grain and the little details that make you fall in love with wood, and TRIANGLE WOOD UV Surface™ helps preserve the character that makes each floor special.',
-    video: grainVideo,
-    image: grainImage,
+    video: getConnectedAssetUrl('Home/Videos/EVERY GRAIN HAS A STORY.mp4', grainVideo),
+    image: getConnectedAssetUrl('Home/Images/EVERY GRAIN HAS A STORY.webp', grainImage),
     imageAlt: 'Natural character and grain in a wood floor',
     logo: uvSurfaceLogo,
   },
@@ -134,8 +135,8 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'FOR THE LIFE YOU LIVE',
     description:
       'From busy mornings to evenings with family and friends, TRIANGLE WOOD UV Surface™ helps your floors stand up to everyday wear, so you can simply enjoy living in your space.',
-    video: lifeVideo,
-    image: lifeImage,
+    video: getConnectedAssetUrl('Home/Videos/FOR THE LIFE YOU LIVE.mp4', lifeVideo),
+    image: getConnectedAssetUrl('Home/Images/FOR THE LIFE YOU LIVE.webp', lifeImage),
     imageAlt: 'Everyday care of an engineered wood floor',
     logo: uvSurfaceLogo,
   },
@@ -319,7 +320,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   <div className="home-page w-full bg-white text-[#171717]">
     <section className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden">
       <video
-        src={homeVideo}
+        src={getConnectedAssetUrl('Home/Videos/website-video-optimized.mp4', homeVideo)}
         autoPlay
         loop
         muted

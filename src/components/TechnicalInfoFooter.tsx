@@ -1,7 +1,8 @@
 import React from 'react';
 import type { SitePage } from './Navbar';
+import { getConnectedAssetUrl } from '../assets/images';
 import triangleWoodLogo from '../assets/Trianglwood3.png';
-import footerBackground from '../assets/Footer/Timber Crew in Motion.png';
+import footerBackground from '../assets/Footer/Timber Crew in Motion.webp';
 import productMarks from '../assets/Footer/13.webp';
 import linkedInIcon from '../assets/Footer/14.webp';
 import facebookIcon from '../assets/Footer/15.webp';
@@ -12,6 +13,11 @@ import tiktokIcon from '../assets/Footer/19.webp';
 import snapchatIcon from '../assets/Footer/20.webp';
 import xIcon from '../assets/Footer/21.webp';
 import telegramIcon from '../assets/Footer/22.webp';
+
+const connectedFooterBackground = getConnectedAssetUrl(
+  'Site/Footer/Timber Crew in Motion.webp',
+  footerBackground,
+);
 
 interface TechnicalInfoFooterProps {
   onOpenSpecs: () => void;
@@ -49,7 +55,7 @@ export const TechnicalInfoFooter: React.FC<TechnicalInfoFooterProps> = ({
 }) => (
   <footer className="relative isolate w-full overflow-hidden bg-[#fffaf4] text-[#3d332b]">
     <img
-      src={footerBackground}
+      src={connectedFooterBackground}
       alt=""
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-[0.07]"

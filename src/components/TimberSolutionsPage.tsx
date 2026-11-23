@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import { timberScenes, TimberScene } from '../data/timberContent';
-import { getSupabaseAssetEntries } from '../assets/images';
+import { getConnectedAssetUrl, getSupabaseAssetEntries } from '../assets/images';
 import type { SitePage } from './Navbar';
 import walkwaysHero from '../assets/Walkways Hero.webp';
 import timberStructuresHero from '../assets/Timber Structures Hero.webp';
@@ -15,6 +15,26 @@ import hero07 from '../assets/07 HERO.webp';
 import hero08 from '../assets/08 HERO.webp';
 import hero09 from '../assets/09 HERO.webp';
 import homeButtonImage from '../assets/Footer/Home button.png';
+
+const connectedWalkwaysHero = getConnectedAssetUrl(
+  'Timber Solutions/Hero Images/Walkways Hero.webp',
+  walkwaysHero,
+);
+const connectedTimberStructuresHero = getConnectedAssetUrl(
+  'Timber Solutions/Hero Images/Timber Structures Hero.webp',
+  timberStructuresHero,
+);
+const connectedHeroImages = [
+  getConnectedAssetUrl('Timber Solutions/Hero Images/01 HERO.webp', hero01),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/02 HERO.webp', hero02),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/03 HERO.webp', hero03),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/04 HERO.webp', hero04),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/05 HERO.webp', hero05),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/06 HERO.webp', hero06),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/07 HERO.webp', hero07),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/08 HERO.webp', hero08),
+  getConnectedAssetUrl('Timber Solutions/Hero Images/09 HERO.webp', hero09),
+];
 
 interface TimberSolutionsPageProps {
   initialProductName?: string | null;
@@ -189,13 +209,7 @@ const TimberProduct: React.FC<{
 
   const createPausedAnimation = (time: number) => {
     const track = galleryTrackRef.current;
-    if (
-      !track ||
-      gallery.length < 2 ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return null;
-    }
+    if (!track || gallery.length < 2) return null;
 
     track.style.removeProperty('transform');
     const animation = track.animate(
@@ -214,7 +228,6 @@ const TimberProduct: React.FC<{
 
   const resumeCycleAfterRelease = () => {
     cancelResumeTimeout();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     resumeTimeout.current = window.setTimeout(() => {
       resumeTimeout.current = null;
@@ -229,13 +242,6 @@ const TimberProduct: React.FC<{
 
     const track = galleryTrackRef.current;
     if (!track || gallery.length < 2) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      animationRef.current?.cancel();
-      animationRef.current = null;
-      track.style.transform = `translateX(-${(position / TIMBER_GALLERY_CYCLE_DURATION) * 50}%)`;
-      return;
-    }
 
     const animation = animationRef.current ?? createPausedAnimation(position);
     if (animation) {
@@ -311,11 +317,7 @@ const TimberProduct: React.FC<{
   useEffect(() => {
     const track = galleryTrackRef.current;
 
-    if (
-      track &&
-      gallery.length > 1 &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (track && gallery.length > 1) {
       animationRef.current = track.animate(
         [{ transform: 'translateX(0%)' }, { transform: 'translateX(-50%)' }],
         {
@@ -336,9 +338,9 @@ const TimberProduct: React.FC<{
   const current = gallery[selected];
   const productName = normalise(item.name);
   const heroSrc = productName.includes('WALKWAY')
-    ? walkwaysHero
+    ? connectedWalkwaysHero
     : productName.includes('TIMBERSTRUCTURES')
-      ? timberStructuresHero
+      ? connectedTimberStructuresHero
       : item.hero ?? item.cover;
 
   return (
@@ -496,17 +498,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
 }) => {
   const [selectedName, setSelectedName] = useState<string | null>(initialProductName);
   const items = createTimberItems();
-  const heroOptions = [
-    hero01,
-    hero02,
-    hero03,
-    hero04,
-    hero05,
-    hero06,
-    hero07,
-    hero08,
-    hero09,
-  ];
+  const heroOptions = connectedHeroImages;
   const [overviewHeroIndex, setOverviewHeroIndex] = useState(() => {
     if (!heroOptions.length) return 0;
     return Math.floor(Math.random() * heroOptions.length);

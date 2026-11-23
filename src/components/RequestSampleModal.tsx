@@ -11,9 +11,29 @@ import detailsImage from '../assets/Request A Quote/YOUR DETAILS.webp';
 import moreProjectImage from '../assets/Request A Quote/TELL US MORE ABOUT YOUR PROJECT.webp';
 import locationImage from '../assets/Request A Quote/WHEREVER YOUR PROJECT IS..webp';
 import bordersImage from '../assets/Request A Quote/A PROJECT WITHOUT BORDERS.webp';
-import locationIcon from '../assets/Request A Quote/23.png';
-import bordersIcon from '../assets/Request A Quote/24.png';
+import locationIcon from '../assets/Request A Quote/23.webp';
+import bordersIcon from '../assets/Request A Quote/24.webp';
 import thankYouImage from '../assets/Request A Quote/THANK YOU FOR THINKING OF TRIANGLE WOOD..webp';
+import { getConnectedAssetUrl } from '../assets/images';
+
+const connectedProjectImage = getConnectedAssetUrl('Request A Quote/Your Project.webp', projectImage);
+const connectedDetailsImage = getConnectedAssetUrl('Request A Quote/YOUR DETAILS.webp', detailsImage);
+const connectedMoreProjectImage = getConnectedAssetUrl(
+  'Request A Quote/TELL US MORE ABOUT YOUR PROJECT.webp',
+  moreProjectImage,
+);
+const connectedLocationImage = getConnectedAssetUrl(
+  'Request A Quote/WHEREVER YOUR PROJECT IS..webp',
+  locationImage,
+);
+const connectedBordersImage = getConnectedAssetUrl(
+  'Request A Quote/A PROJECT WITHOUT BORDERS.webp',
+  bordersImage,
+);
+const connectedThankYouImage = getConnectedAssetUrl(
+  'Request A Quote/THANK YOU FOR THINKING OF TRIANGLE WOOD..webp',
+  thankYouImage,
+);
 
 interface RequestSampleModalProps {
   isOpen: boolean;
@@ -212,7 +232,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
         </button>
 
         {isSubmitted ? (
-          <QuoteSection image={thankYouImage} className="-mt-4 text-center sm:-mt-6 md:-mt-9">
+          <QuoteSection image={connectedThankYouImage} className="-mt-4 text-center sm:-mt-6 md:-mt-9">
             <div className="space-y-4 py-10">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#ba8c62] bg-[#ba8c62]/10 text-[#ba8c62]">
                 <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -315,7 +335,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
                 </div>
               </section>
 
-              <QuoteSection image={projectImage} className={sectionClass}>
+              <QuoteSection image={connectedProjectImage} className={sectionClass}>
                 <div>
                   <QuoteSectionHeading title="Your Project" onClose={onClose} />
                   <p className="mt-1 text-xs text-[#6b7280]">Tell us a little about your project.</p>
@@ -347,7 +367,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
                 </div>
               </QuoteSection>
 
-              <QuoteSection image={detailsImage} className={sectionClass}>
+              <QuoteSection image={connectedDetailsImage} className={sectionClass}>
                 <div>
                   <QuoteSectionHeading title="Your Details" onClose={onClose} />
                   <p className="mt-1 text-xs text-[#6b7280]">Let&apos;s get to know you. Leave us your details and we&apos;ll be happy to take things forward with you.</p>
@@ -394,7 +414,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
                 </fieldset>
               </QuoteSection>
 
-              <QuoteSection image={moreProjectImage} className={sectionClass}>
+              <QuoteSection image={connectedMoreProjectImage} className={sectionClass}>
                 <div>
                   <QuoteSectionHeading title="Tell Us More About Your Project" onClose={onClose} />
                   <p className="mt-1 text-xs text-[#6b7280]">Anything you&apos;d like us to know about your project? We&apos;d love to hear about it.</p>
@@ -417,7 +437,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
                 </label>
               </QuoteSection>
 
-              <QuoteSection image={locationImage} className={sectionClass}>
+              <QuoteSection image={connectedLocationImage} className={sectionClass}>
                 <div className="flex items-start gap-3">
                   <img src={locationIcon} alt="" aria-hidden="true" className="mt-1 h-14 w-14 shrink-0 object-contain sm:h-[clamp(90px,4.5rem,9rem)] sm:w-[clamp(90px,4.5rem,9rem)]" />
                   <div className="min-w-0 flex-1">
@@ -453,7 +473,7 @@ export const RequestSampleModal: React.FC<RequestSampleModalProps> = ({ isOpen, 
                 </div>
               </QuoteSection>
 
-              <QuoteSection image={bordersImage} className={sectionClass}>
+              <QuoteSection image={connectedBordersImage} className={sectionClass}>
                 <div className="space-y-[clamp(10px,0.5rem,1rem)]">
                   <QuoteSectionHeading title="A Project Without Borders" onClose={onClose} />
                   <div className="flex items-start gap-2 sm:items-center sm:gap-3">

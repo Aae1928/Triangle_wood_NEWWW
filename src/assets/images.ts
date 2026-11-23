@@ -107,6 +107,9 @@ export const getSupabaseAssetUrl = (storagePath: string): string | undefined => 
   return `${projectUrl}/storage/v1/object/public/Images/${encodedPath}`;
 };
 
+export const getConnectedAssetUrl = (storagePath: string, localFallback: string): string =>
+  getSupabaseAssetUrl(storagePath) ?? localFallback;
+
 export const getSupabaseAssetEntries = (prefix: string) =>
   supabaseImages
     .filter((image) => image.storagePath.toUpperCase().startsWith(prefix.toUpperCase()))
