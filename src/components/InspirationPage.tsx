@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useProximitySnap } from '../hooks/useProximitySnap';
 import rootsVideo from '../assets/Videos Inspiration/OUR ROOTS.mp4';
 import namesVideo from '../assets/Videos Inspiration/THE NAMES WE CARRY.mp4';
@@ -30,55 +30,31 @@ const InspirationVideoSection: React.FC<InspirationVideoSectionProps> = ({
   subtitle,
   children,
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry) return;
-      if (entry.isIntersecting) setShouldLoad(true);
-      setIsVisible(entry.isIntersecting);
-    }, { rootMargin: '300px', threshold: 0.25 });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const videoElement = videoRef.current;
-    if (!videoElement || !shouldLoad || !isVisible) {
-      videoElement?.pause();
-      return;
-    }
-    void videoElement.play().catch((error: unknown) => {
-      console.error(`Unable to play the ${title} video.`, error);
-    });
-  }, [isVisible, shouldLoad, title]);
+  const [videoReady, setVideoReady] = useState(false);
 
   return (
-  <section ref={sectionRef} className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-white">
+  <section className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-white">
     <video
-      ref={videoRef}
-      src={shouldLoad ? video : undefined}
+      src={video}
+      autoPlay
       loop
       muted
       playsInline
       preload="none"
+      onPlaying={() => setVideoReady(true)}
+      onWaiting={() => setVideoReady(false)}
       aria-label={`${title} video`}
       className="absolute inset-0 h-full w-full bg-white object-cover"
     />
-    <div className="absolute inset-0 bg-black/35" />
-    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+    {videoReady && <div className="absolute inset-0 bg-black/35" />}
+    <div className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
       <h1 className="text-2xl font-light uppercase leading-[1.05] tracking-[0.04em] sm:text-4xl lg:text-5xl">
         {title}
       </h1>
       {subtitle && <p className="mt-3 text-sm font-light italic tracking-wide sm:text-lg">{subtitle}</p>}
     </div>
     {children && (
-      <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center px-6 text-center text-white">
+      <div className={`absolute inset-x-0 bottom-8 z-10 flex justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
         {children}
       </div>
     )}
