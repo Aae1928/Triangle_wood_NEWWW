@@ -6,33 +6,23 @@ import {
   getTimberOptions,
 } from '../data/catalogueOptions';
 import { useModalBehavior } from '../hooks/useModalBehavior';
-import projectImage from '../assets/Request A Quote/Your Project.webp';
-import detailsImage from '../assets/Request A Quote/YOUR DETAILS.webp';
-import moreProjectImage from '../assets/Request A Quote/TELL US MORE ABOUT YOUR PROJECT.webp';
-import locationImage from '../assets/Request A Quote/WHEREVER YOUR PROJECT IS..webp';
-import bordersImage from '../assets/Request A Quote/A PROJECT WITHOUT BORDERS.webp';
 import locationIcon from '../assets/Request A Quote/23.webp';
 import bordersIcon from '../assets/Request A Quote/24.webp';
-import thankYouImage from '../assets/Request A Quote/THANK YOU FOR THINKING OF TRIANGLE WOOD..webp';
-import { getConnectedAssetUrl } from '../assets/images';
+import { getRequiredSupabaseAssetUrl } from '../assets/images';
 
-const connectedProjectImage = getConnectedAssetUrl('Request A Quote/Your Project.webp', projectImage);
-const connectedDetailsImage = getConnectedAssetUrl('Request A Quote/YOUR DETAILS.webp', detailsImage);
-const connectedMoreProjectImage = getConnectedAssetUrl(
+const connectedProjectImage = getRequiredSupabaseAssetUrl('Request A Quote/Your Project.webp');
+const connectedDetailsImage = getRequiredSupabaseAssetUrl('Request A Quote/YOUR DETAILS.webp');
+const connectedMoreProjectImage = getRequiredSupabaseAssetUrl(
   'Request A Quote/TELL US MORE ABOUT YOUR PROJECT.webp',
-  moreProjectImage,
 );
-const connectedLocationImage = getConnectedAssetUrl(
+const connectedLocationImage = getRequiredSupabaseAssetUrl(
   'Request A Quote/WHEREVER YOUR PROJECT IS..webp',
-  locationImage,
 );
-const connectedBordersImage = getConnectedAssetUrl(
+const connectedBordersImage = getRequiredSupabaseAssetUrl(
   'Request A Quote/A PROJECT WITHOUT BORDERS.webp',
-  bordersImage,
 );
-const connectedThankYouImage = getConnectedAssetUrl(
+const connectedThankYouImage = getRequiredSupabaseAssetUrl(
   'Request A Quote/THANK YOU FOR THINKING OF TRIANGLE WOOD..webp',
-  thankYouImage,
 );
 
 interface RequestSampleModalProps {

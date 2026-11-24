@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import headerLogo from '../assets/logo.png';
+import { getRequiredSupabaseAssetUrl } from '../assets/images';
+
+const headerLogo = getRequiredSupabaseAssetUrl('Logo/logo.png');
 
 export type SitePage = 'home' | 'collection' | 'parquetry' | 'timber' | 'inspiration';
 

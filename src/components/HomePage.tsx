@@ -2,35 +2,26 @@ import React, { useEffect, useRef, useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import type { SitePage } from './Navbar';
 import { useProximitySnap } from '../hooks/useProximitySnap';
-import { getConnectedAssetUrl } from '../assets/images';
-import homeVideo from '../assets/website-video-optimized.mp4';
+import { getRequiredSupabaseAssetUrl } from '../assets/images';
+import homeVideoPoster from '../assets/Video Posters/website-video-optimized.webp';
 import woodNextToLogo from '../assets/Home Images/WOOD NEXT TO TITLE LOGO NO BACKGROUND.webp';
 import homePageLogo from '../assets/Trianglwood.png';
 import clickSystemLogo from '../assets/Titles/CLICK SYSTEM LOGO NO BACKGROUND.webp';
 import uvSurfaceLogo from '../assets/Titles/UV SURFACE LOGO NO BACKGROUND.webp';
-import precisionVideo from '../assets/Videos/VIDEO PRECISION IN EVERY FIT.mp4';
-import balanceVideo from '../assets/Videos/BALANCE IN EVERY LAYER.mp4';
-import connectionVideo from '../assets/Videos/A CONNECTION YOU CAN TRUST.mp4';
-import togetherVideo from '../assets/Videos/MADE TO COME TOGETHER.mp4';
-import continuousVideo from '../assets/Videos/ONE CONTINUOUS SURFACE.mp4';
-import finishVideo from '../assets/Videos/A FINISH MADE WITH CARE.mp4';
-import beautyVideo from '../assets/Videos/BEAUTY THAT LASTS.mp4';
-import grainVideo from '../assets/Videos/EVERY GRAIN HAS A STORY.mp4';
-import lifeVideo from '../assets/Videos/FOR THE LIFE YOU LIVE.mp4';
-import precisionImage from '../assets/Home Images/PRECISION IN EVERY FIT.webp';
-import balanceImage from '../assets/Home Images/BALANCE IN EVERY LAYER.webp';
-import connectionImage from '../assets/Home Images/A CONNECTION YOU CAN TRUST.webp';
-import togetherImage from '../assets/Home Images/MADE TO COME TOGETHER.webp';
-import continuousImage from '../assets/Home Images/ONE CONTINUOUS SURFACE.webp';
-import finishImage from '../assets/Home Images/A FINISH MADE WITH CARE.webp';
-import beautyImage from '../assets/Home Images/BEAUTY THAT LASTS.webp';
-import grainImage from '../assets/Home Images/EVERY GRAIN HAS A STORY.webp';
-import lifeImage from '../assets/Home Images/FOR THE LIFE YOU LIVE.webp';
-import clickSystemLineArtVideo from '../assets/Videos/VIDEO CLICK SYSTEM LINE ART.mp4';
-import clockLineArtVideo from '../assets/Videos/VIDEO CLOCK LINE ART.mp4';
-import fingersClickVideo from '../assets/Videos/VIDEO FINGERS CLICK.mp4';
-import onePlankLineArtVideo from '../assets/Videos/VIDEO ONE PLANK LINE ART.mp4';
-import solidSurfaceLineArtVideo from '../assets/Videos/VIDEO ONE SOLID SURFACE LINE ART.mp4';
+import precisionPoster from '../assets/Video Posters/VIDEO-PRECISION-IN-EVERY-FIT.webp';
+import balancePoster from '../assets/Video Posters/BALANCE-IN-EVERY-LAYER.webp';
+import connectionPoster from '../assets/Video Posters/A-CONNECTION-YOU-CAN-TRUST.webp';
+import togetherPoster from '../assets/Video Posters/MADE-TO-COME-TOGETHER.webp';
+import continuousPoster from '../assets/Video Posters/ONE-CONTINUOUS-SURFACE.webp';
+import finishPoster from '../assets/Video Posters/A-FINISH-MADE-WITH-CARE.webp';
+import beautyPoster from '../assets/Video Posters/BEAUTY-THAT-LASTS.webp';
+import grainPoster from '../assets/Video Posters/EVERY-GRAIN-HAS-A-STORY.webp';
+import lifePoster from '../assets/Video Posters/FOR-THE-LIFE-YOU-LIVE.webp';
+import onePlankPoster from '../assets/Video Posters/VIDEO-ONE-PLANK-LINE-ART.webp';
+import clickSystemPoster from '../assets/Video Posters/VIDEO-CLICK-SYSTEM-LINE-ART.webp';
+import fingersPoster from '../assets/Video Posters/VIDEO-FINGERS-CLICK.webp';
+import clockPoster from '../assets/Video Posters/VIDEO-CLOCK-LINE-ART.webp';
+import solidSurfacePoster from '../assets/Video Posters/VIDEO-ONE-SOLID-SURFACE-LINE-ART.webp';
 
 interface HomePageProps {
   onOpenSpecs: () => void;
@@ -44,7 +35,9 @@ interface HomeStory {
   title: string;
   description: string;
   video: string;
+  videoPoster: string;
   imageVideo?: string;
+  imageVideoPoster?: string;
   image: string;
   imageAlt: string;
   logo: string;
@@ -55,9 +48,11 @@ const clickSystemStories: HomeStory[] = [
     title: 'PRECISION IN EVERY FIT',
     description:
       'Every plank is carefully machined to meet the next with accuracy, creating a beautifully aligned floor where every detail finds its place.',
-    video: getConnectedAssetUrl('Home/Videos/VIDEO PRECISION IN EVERY FIT.mp4', precisionVideo),
-    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO ONE PLANK LINE ART.mp4', onePlankLineArtVideo),
-    image: getConnectedAssetUrl('Home/Images/PRECISION IN EVERY FIT.webp', precisionImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO PRECISION IN EVERY FIT.mp4'),
+    videoPoster: precisionPoster,
+    imageVideo: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO ONE PLANK LINE ART.mp4'),
+    imageVideoPoster: onePlankPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/PRECISION IN EVERY FIT.webp'),
     imageAlt: 'Precision-machined engineered wood floorboards',
     logo: clickSystemLogo,
   },
@@ -65,9 +60,11 @@ const clickSystemStories: HomeStory[] = [
     title: 'BALANCE IN EVERY LAYER',
     description:
       "Wood has a natural character and movement. By arranging each layer in alternating grain directions, we create a carefully balanced construction that helps maintain the floor's dimensional stability over time.",
-    video: getConnectedAssetUrl('Home/Videos/BALANCE IN EVERY LAYER.mp4', balanceVideo),
-    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO CLICK SYSTEM LINE ART.mp4', clickSystemLineArtVideo),
-    image: getConnectedAssetUrl('Home/Images/BALANCE IN EVERY LAYER.webp', balanceImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/BALANCE IN EVERY LAYER.mp4'),
+    videoPoster: balancePoster,
+    imageVideo: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO CLICK SYSTEM LINE ART.mp4'),
+    imageVideoPoster: clickSystemPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/BALANCE IN EVERY LAYER.webp'),
     imageAlt: 'Engineered wood layers arranged for stability',
     logo: clickSystemLogo,
   },
@@ -75,9 +72,11 @@ const clickSystemStories: HomeStory[] = [
     title: 'A CONNECTION YOU CAN TRUST',
     description:
       'The TRIANGLE WOOD Click System™ brings each board securely together, creating a dependable connection designed to stay beautifully in place.',
-    video: getConnectedAssetUrl('Home/Videos/A CONNECTION YOU CAN TRUST.mp4', connectionVideo),
-    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO FINGERS CLICK.mp4', fingersClickVideo),
-    image: getConnectedAssetUrl('Home/Images/A CONNECTION YOU CAN TRUST.webp', connectionImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/A CONNECTION YOU CAN TRUST.mp4'),
+    videoPoster: connectionPoster,
+    imageVideo: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO FINGERS CLICK.mp4'),
+    imageVideoPoster: fingersPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/A CONNECTION YOU CAN TRUST.webp'),
     imageAlt: 'Wood flooring boards arranged to show their connection',
     logo: clickSystemLogo,
   },
@@ -85,9 +84,11 @@ const clickSystemStories: HomeStory[] = [
     title: 'MADE TO COME TOGETHER',
     description:
       'Thoughtfully engineered profiles make installation smoother and more consistent, allowing each plank to find its place with ease.',
-    video: getConnectedAssetUrl('Home/Videos/MADE TO COME TOGETHER.mp4', togetherVideo),
-    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO CLOCK LINE ART.mp4', clockLineArtVideo),
-    image: getConnectedAssetUrl('Home/Images/MADE TO COME TOGETHER.webp', togetherImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/MADE TO COME TOGETHER.mp4'),
+    videoPoster: togetherPoster,
+    imageVideo: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO CLOCK LINE ART.mp4'),
+    imageVideoPoster: clockPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/MADE TO COME TOGETHER.webp'),
     imageAlt: 'Engineered wood flooring during installation',
     logo: clickSystemLogo,
   },
@@ -95,9 +96,11 @@ const clickSystemStories: HomeStory[] = [
     title: 'ONE CONTINUOUS SURFACE',
     description:
       'As each plank meets the next, individual pieces become one harmonious surface, bringing a natural sense of flow and continuity to your space.',
-    video: getConnectedAssetUrl('Home/Videos/ONE CONTINUOUS SURFACE.mp4', continuousVideo),
-    imageVideo: getConnectedAssetUrl('Home/Videos/VIDEO ONE SOLID SURFACE LINE ART.mp4', solidSurfaceLineArtVideo),
-    image: getConnectedAssetUrl('Home/Images/ONE CONTINUOUS SURFACE.webp', continuousImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/ONE CONTINUOUS SURFACE.mp4'),
+    videoPoster: continuousPoster,
+    imageVideo: getRequiredSupabaseAssetUrl('Home/Videos/VIDEO ONE SOLID SURFACE LINE ART.mp4'),
+    imageVideoPoster: solidSurfacePoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/ONE CONTINUOUS SURFACE.webp'),
     imageAlt: 'A continuous surface of engineered wood floorboards',
     logo: clickSystemLogo,
   },
@@ -108,8 +111,9 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'A FINISH\nMADE WITH CARE',
     description:
       'We give every floor the attention it deserves, using European UV curing technology to create the smooth, consistent finish of TRIANGLE WOOD UV Surface™.',
-    video: getConnectedAssetUrl('Home/Videos/A FINISH MADE WITH CARE.mp4', finishVideo),
-    image: getConnectedAssetUrl('Home/Images/A FINISH MADE WITH CARE.webp', finishImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/A FINISH MADE WITH CARE.mp4'),
+    videoPoster: finishPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/A FINISH MADE WITH CARE.webp'),
     imageAlt: 'Wood flooring treated by a UV finishing machine',
     logo: uvSurfaceLogo,
   },
@@ -117,8 +121,9 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'BEAUTY THAT LASTS',
     description:
       "We want you to enjoy the beauty of your wood for years to come, and that's why TRIANGLE WOOD UV Surface™ gives it the care and protection it deserves.",
-    video: getConnectedAssetUrl('Home/Videos/BEAUTY THAT LASTS.mp4', beautyVideo),
-    image: getConnectedAssetUrl('Home/Images/BEAUTY THAT LASTS.webp', beautyImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/BEAUTY THAT LASTS.mp4'),
+    videoPoster: beautyPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/BEAUTY THAT LASTS.webp'),
     imageAlt: 'UV-cured finish applied to a wood floor',
     logo: uvSurfaceLogo,
   },
@@ -126,8 +131,9 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'EVERY GRAIN HAS A STORY',
     description:
       'It is the natural color, the grain and the little details that make you fall in love with wood, and TRIANGLE WOOD UV Surface™ helps preserve the character that makes each floor special.',
-    video: getConnectedAssetUrl('Home/Videos/EVERY GRAIN HAS A STORY.mp4', grainVideo),
-    image: getConnectedAssetUrl('Home/Images/EVERY GRAIN HAS A STORY.webp', grainImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/EVERY GRAIN HAS A STORY.mp4'),
+    videoPoster: grainPoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/EVERY GRAIN HAS A STORY.webp'),
     imageAlt: 'Natural character and grain in a wood floor',
     logo: uvSurfaceLogo,
   },
@@ -135,8 +141,9 @@ const uvSurfaceStories: HomeStory[] = [
     title: 'FOR THE LIFE YOU LIVE',
     description:
       'From busy mornings to evenings with family and friends, TRIANGLE WOOD UV Surface™ helps your floors stand up to everyday wear, so you can simply enjoy living in your space.',
-    video: getConnectedAssetUrl('Home/Videos/FOR THE LIFE YOU LIVE.mp4', lifeVideo),
-    image: getConnectedAssetUrl('Home/Images/FOR THE LIFE YOU LIVE.webp', lifeImage),
+    video: getRequiredSupabaseAssetUrl('Home/Videos/FOR THE LIFE YOU LIVE.mp4'),
+    videoPoster: lifePoster,
+    image: getRequiredSupabaseAssetUrl('Home/Images/FOR THE LIFE YOU LIVE.webp'),
     imageAlt: 'Everyday care of an engineered wood floor',
     logo: uvSurfaceLogo,
   },
@@ -152,13 +159,16 @@ interface StoryArtworkProps {
   image: string;
   imageAlt: string;
   video?: string;
+  videoPoster?: string;
 }
 
-const StoryArtwork: React.FC<StoryArtworkProps> = ({ image, imageAlt, video }) => {
+const StoryArtwork: React.FC<StoryArtworkProps> = ({ image, imageAlt, video, videoPoster }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const visibilityRoot = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [posterLoaded, setPosterLoaded] = useState(false);
 
   useEffect(() => {
     if (!video || !visibilityRoot.current || !videoRef.current) return;
@@ -181,7 +191,7 @@ const StoryArtwork: React.FC<StoryArtworkProps> = ({ image, imageAlt, video }) =
 
   useEffect(() => {
     const videoElement = videoRef.current;
-    if (!videoElement || !shouldLoad || !isVisible) {
+    if (!videoElement || !shouldLoad || !isVisible || !posterLoaded) {
       videoElement?.pause();
       return;
     }
@@ -189,7 +199,7 @@ const StoryArtwork: React.FC<StoryArtworkProps> = ({ image, imageAlt, video }) =
     void videoElement.play().catch((error: unknown) => {
       console.error(`Unable to play the ${imageAlt} illustration video.`, error);
     });
-  }, [imageAlt, isVisible, shouldLoad]);
+  }, [imageAlt, isVisible, posterLoaded, shouldLoad]);
 
   if (!video) {
     return <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="min-h-0 w-full flex-1 object-contain py-4 sm:py-8" />;
@@ -197,15 +207,27 @@ const StoryArtwork: React.FC<StoryArtworkProps> = ({ image, imageAlt, video }) =
 
   return (
     <div ref={visibilityRoot} className="relative min-h-0 w-full flex-1 py-4 sm:py-8">
+      <img
+        src={videoPoster ?? image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        fetchPriority="low"
+        decoding="async"
+        onLoad={() => setPosterLoaded(true)}
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
       <video
         ref={videoRef}
-        src={shouldLoad ? video : undefined}
+        src={shouldLoad && posterLoaded ? video : undefined}
         muted
         loop
         playsInline
         preload="none"
+        onPlaying={() => setVideoReady(true)}
+        onWaiting={() => setVideoReady(false)}
         aria-label={`${imageAlt} animated illustration`}
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-300 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
       />
     </div>
   );
@@ -216,6 +238,8 @@ const StoryVideoSection: React.FC<StorySectionProps> = ({ story }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [posterLoaded, setPosterLoaded] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -232,33 +256,45 @@ const StoryVideoSection: React.FC<StorySectionProps> = ({ story }) => {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad || !isVisible) {
+    if (!video || !shouldLoad || !isVisible || !posterLoaded) {
       video?.pause();
       return;
     }
     void video.play().catch((error: unknown) => {
       console.error(`Unable to play the ${story.title} video.`, error);
     });
-  }, [isVisible, shouldLoad, story.title]);
+  }, [isVisible, posterLoaded, shouldLoad, story.title]);
 
   return (
   <section ref={sectionRef} className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-white">
+    <img
+      src={story.videoPoster}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      fetchPriority="low"
+      decoding="async"
+      onLoad={() => setPosterLoaded(true)}
+      className="absolute inset-0 z-0 h-full w-full object-cover"
+    />
     <video
       ref={videoRef}
-      src={shouldLoad ? story.video : undefined}
+      src={shouldLoad && posterLoaded ? story.video : undefined}
       loop
       muted
       playsInline
       preload="none"
+      onPlaying={() => setVideoReady(true)}
+      onWaiting={() => setVideoReady(false)}
       aria-label={`${story.title} video`}
-      className="absolute inset-0 h-full w-full bg-white object-cover"
+      className={`absolute inset-0 z-10 h-full w-full bg-white object-cover transition-opacity duration-300 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
     />
-    <div className="absolute inset-0 bg-black/15" />
+    <div className="absolute inset-0 z-20 bg-black/15" />
     <img
       src={story.logo}
       alt=""
       aria-hidden="true"
-      className="absolute left-1/2 top-1/2 w-[72%] max-w-4xl -translate-x-1/2 -translate-y-1/2"
+      className="absolute left-1/2 top-1/2 z-30 w-[72%] max-w-4xl -translate-x-1/2 -translate-y-1/2"
     />
   </section>
   );
@@ -288,6 +324,7 @@ const StorySection: React.FC<StorySectionProps> = ({
         image={story.image}
         imageAlt={story.imageAlt}
         video={story.imageVideo}
+        videoPoster={story.imageVideoPoster}
       />
       <button
         type="button"
@@ -315,19 +352,37 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
 }) => {
   useProximitySnap();
+  const [homeVideoReady, setHomeVideoReady] = useState(false);
+  const [homePosterLoaded, setHomePosterLoaded] = useState(false);
 
   return (
   <div className="home-page w-full bg-white text-[#171717]">
     <section className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden">
+      <img
+        src={homeVideoPoster}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        onLoad={() => setHomePosterLoaded(true)}
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+      />
       <video
-        src={getConnectedAssetUrl('Home/Videos/website-video-optimized.mp4', homeVideo)}
+        src={
+          homePosterLoaded
+            ? getRequiredSupabaseAssetUrl('Home/Videos/website-video-optimized.mp4')
+            : undefined
+        }
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
+        onPlaying={() => setHomeVideoReady(true)}
+        onWaiting={() => setHomeVideoReady(false)}
         aria-hidden="true"
-        className="absolute inset-0 block h-full w-full bg-white object-cover object-center"
+        className={`absolute inset-0 z-10 block h-full w-full bg-white object-cover object-center transition-opacity duration-300 ${homeVideoReady ? 'opacity-100' : 'opacity-0'}`}
       />
     </section>
 

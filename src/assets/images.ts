@@ -107,8 +107,13 @@ export const getSupabaseAssetUrl = (storagePath: string): string | undefined => 
   return `${projectUrl}/storage/v1/object/public/Images/${encodedPath}`;
 };
 
-export const getConnectedAssetUrl = (storagePath: string, localFallback: string): string =>
-  getSupabaseAssetUrl(storagePath) ?? localFallback;
+export const getRequiredSupabaseAssetUrl = (storagePath: string): string => {
+  const assetUrl = getSupabaseAssetUrl(storagePath);
+  if (!assetUrl) {
+    throw new Error(`Cannot resolve Supabase asset "${storagePath}": VITE_SUPABASE_URL is not configured.`);
+  }
+  return assetUrl;
+};
 
 export const getSupabaseAssetEntries = (prefix: string) =>
   supabaseImages

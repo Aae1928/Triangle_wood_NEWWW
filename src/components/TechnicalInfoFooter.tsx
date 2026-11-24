@@ -1,8 +1,7 @@
 import React from 'react';
 import type { SitePage } from './Navbar';
-import { getConnectedAssetUrl } from '../assets/images';
+import { getRequiredSupabaseAssetUrl } from '../assets/images';
 import triangleWoodLogo from '../assets/Trianglwood3.png';
-import footerBackground from '../assets/Footer/Timber Crew in Motion.webp';
 import productMarks from '../assets/Footer/13.webp';
 import linkedInIcon from '../assets/Footer/14.webp';
 import facebookIcon from '../assets/Footer/15.webp';
@@ -14,9 +13,8 @@ import snapchatIcon from '../assets/Footer/20.webp';
 import xIcon from '../assets/Footer/21.webp';
 import telegramIcon from '../assets/Footer/22.webp';
 
-const connectedFooterBackground = getConnectedAssetUrl(
+const connectedFooterBackground = getRequiredSupabaseAssetUrl(
   'Site/Footer/Timber Crew in Motion.webp',
-  footerBackground,
 );
 
 interface TechnicalInfoFooterProps {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { SceneItem } from './SceneGallery';
 import { findCloseUpRender, findWoodRender } from '../assets/images';
 import { useModalBehavior } from '../hooks/useModalBehavior';
@@ -20,29 +20,57 @@ export const SceneDetailModal: React.FC<SceneDetailModalProps> = ({
   onNavigateHome,
 }) => {
   const [activeMaterialScene, setActiveMaterialScene] = useState(0);
+  const [hasLoadedFirstImage, setHasLoadedFirstImage] = useState(false);
+
+  const sceneImages = useMemo(() => {
+    if (!scene) return [];
+    return [
+      scene.imageUrl,
+      findCloseUpRender(scene.num),
+      ...([1, 2, 3]
+        .map((number) =>
+          findWoodRender(
+            currentColorName,
+            scene.category,
+            `SCENE${number}`,
+          )?.src,
+        )
+        .filter((imageUrl): imageUrl is string => Boolean(imageUrl))
+        .filter((imageUrl) => imageUrl !== scene.imageUrl)),
+    ].filter((imageUrl): imageUrl is string => Boolean(imageUrl));
+  }, [
+    currentColorName,
+    scene?.category,
+    scene?.id,
+    scene?.imageUrl,
+    scene?.num,
+  ]);
 
   useEffect(() => {
     setActiveMaterialScene(0);
+    setHasLoadedFirstImage(false);
   }, [scene?.id, scene?.imageUrl]);
+
+  useEffect(() => {
+    if (!hasLoadedFirstImage) return;
+    const remainingImages = [...new Set(sceneImages.slice(1))];
+
+    void Promise.all(remainingImages.map(async (src) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = src;
+      try {
+        await image.decode();
+      } catch {
+        // A failed preview should not prevent the remaining slideshow images from loading.
+      }
+    }));
+  }, [hasLoadedFirstImage, sceneImages]);
 
   useModalBehavior(Boolean(scene), onClose);
 
   if (!scene) return null;
 
-  const sceneImages = [
-    scene.imageUrl,
-    findCloseUpRender(scene.num),
-    ...([1, 2, 3]
-      .map((number) =>
-        findWoodRender(
-          currentColorName,
-          scene.category,
-          `SCENE${number}`,
-        )?.src,
-      )
-      .filter((imageUrl): imageUrl is string => Boolean(imageUrl))
-      .filter((imageUrl) => imageUrl !== scene.imageUrl)),
-  ];
   const changeMaterialScene = (direction: -1 | 1) => {
     setActiveMaterialScene((current) =>
       (current + direction + sceneImages.length) % sceneImages.length,
@@ -75,6 +103,9 @@ export const SceneDetailModal: React.FC<SceneDetailModalProps> = ({
               key={materialScene}
               src={materialScene}
               alt={`${currentColorName} ${scene.title}`}
+              onLoad={() => {
+                if (activeMaterialScene === 0) setHasLoadedFirstImage(true);
+              }}
               className="product-image-fade h-full w-full object-cover"
             />
           ) : (

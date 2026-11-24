@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import { parquetryEntries } from '../data/parquetryContent';
 import { getSupabaseAssetEntries, getSupabaseAssetUrl } from '../assets/images';
+import { useAfterFirstPaint } from '../hooks/useAfterFirstPaint';
 import homeButtonImage from '../assets/Footer/Home button.png';
 import type { SitePage } from './Navbar';
 
@@ -43,6 +44,7 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
   onNavigate,
 }) => {
   const [selectedProduct, setSelectedProduct] = useState<string | null>(initialProductName);
+  const canLoadHeroImage = useAfterFirstPaint();
 
   const product = parquetryEntries.find((entry) => entry.name === selectedProduct);
   const classes = [...new Set(parquetryEntries.map((entry) => entry.classKey))].map((key) => ({
@@ -90,8 +92,11 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
         <>
           {images.k2 ? (
             <img
-              src={images.k2}
+              src={canLoadHeroImage ? images.k2 : undefined}
               alt={`${product.name} parquetry hero`}
+              loading="lazy"
+              fetchPriority="low"
+              decoding="async"
               className="h-[100svh] w-full object-cover"
             />
           ) : (
@@ -190,7 +195,14 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
         <>
           <section className="relative h-[100svh] w-full overflow-hidden">
             {parquetryHero ? (
-              <img src={parquetryHero} alt="Parquetry hero" className="h-full w-full object-cover" />
+              <img
+                src={canLoadHeroImage ? parquetryHero : undefined}
+                alt="Parquetry hero"
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             ) : (
               <ImagePlaceholder label="Hero image" className="h-full w-full border-x-0 border-t-0" />
             )}
@@ -228,6 +240,7 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
                           src={imagesByName[name].threeD}
                           alt={`${name} parquetry`}
                           loading="lazy"
+                          fetchPriority="low"
                           className="board-float aspect-square w-full object-contain transition-opacity group-hover:opacity-80"
                           style={{
                             animationDuration: `${duration}s`,

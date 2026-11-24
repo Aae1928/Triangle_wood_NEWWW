@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { useProximitySnap } from '../hooks/useProximitySnap';
-import { getConnectedAssetUrl } from '../assets/images';
-import rootsVideo from '../assets/Videos Inspiration/OUR ROOTS.mp4';
-import namesVideo from '../assets/Videos Inspiration/THE NAMES WE CARRY.mp4';
-import timberVideo from '../assets/Videos Inspiration/THE DEVOTION THAT TAKES WOOD FURTHER.mp4';
-import rootsImage from '../assets/Inspiration Images/A BEGINNING WE CARRY WITH US.webp';
-import enduringImage from '../assets/Inspiration Images/INSPIRED BY WHAT ENDURES.webp';
-import rusticBalconyHouseImage from '../assets/Inspiration Images/Monochrome Sketch of a Rustic Balcony House.webp';
+import { getRequiredSupabaseAssetUrl } from '../assets/images';
+import rootsPoster from '../assets/Video Posters/OUR-ROOTS.webp';
+import namesPoster from '../assets/Video Posters/THE-NAMES-WE-CARRY.webp';
+import timberPoster from '../assets/Video Posters/THE-DEVOTION-THAT-TAKES-WOOD-FURTHER.webp';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import type { SitePage } from './Navbar';
 
@@ -20,23 +17,38 @@ interface InspirationPageProps {
 
 interface InspirationVideoSectionProps {
   video: string;
+  poster: string;
   title: string;
   subtitle?: string;
+  isHero?: boolean;
   children?: React.ReactNode;
 }
 
 const InspirationVideoSection: React.FC<InspirationVideoSectionProps> = ({
   video,
+  poster,
   title,
   subtitle,
+  isHero = false,
   children,
 }) => {
   const [videoReady, setVideoReady] = useState(false);
+  const [posterLoaded, setPosterLoaded] = useState(false);
 
   return (
   <section className="proximity-snap-section relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-white">
+    <img
+      src={poster}
+      alt=""
+      aria-hidden="true"
+      loading={isHero ? 'eager' : 'lazy'}
+      fetchPriority={isHero ? 'high' : 'low'}
+      decoding="async"
+      onLoad={() => setPosterLoaded(true)}
+      className="absolute inset-0 z-0 h-full w-full object-cover"
+    />
     <video
-      src={video}
+      src={posterLoaded ? video : undefined}
       autoPlay
       loop
       muted
@@ -45,17 +57,17 @@ const InspirationVideoSection: React.FC<InspirationVideoSectionProps> = ({
       onPlaying={() => setVideoReady(true)}
       onWaiting={() => setVideoReady(false)}
       aria-label={`${title} video`}
-      className="absolute inset-0 h-full w-full bg-white object-cover"
+      className={`absolute inset-0 z-10 h-full w-full bg-white object-cover transition-opacity duration-300 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
     />
-    {videoReady && <div className="absolute inset-0 bg-black/35" />}
-    <div className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
+    {videoReady && <div className="absolute inset-0 z-20 bg-black/35" />}
+    <div className={`absolute inset-0 z-30 flex flex-col items-center justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
       <h1 className="text-2xl font-light uppercase leading-[1.05] tracking-[0.04em] sm:text-4xl lg:text-5xl">
         {title}
       </h1>
       {subtitle && <p className="mt-3 text-sm font-light italic tracking-wide sm:text-lg">{subtitle}</p>}
     </div>
     {children && (
-      <div className={`absolute inset-x-0 bottom-8 z-10 flex justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
+      <div className={`absolute inset-x-0 bottom-8 z-30 flex justify-center px-6 text-center ${videoReady ? 'text-white' : 'text-[#171717]'}`}>
         {children}
       </div>
     )}
@@ -120,19 +132,22 @@ export const InspirationPage: React.FC<InspirationPageProps> = ({
   return (
   <main className="w-full bg-white text-[#171717]">
     <InspirationVideoSection
-      video={getConnectedAssetUrl('Inspiration/Videos/OUR ROOTS.mp4', rootsVideo)}
+      video={getRequiredSupabaseAssetUrl('Inspiration/Videos/OUR ROOTS.mp4')}
+      poster={rootsPoster}
       title="OUR ROOTS"
       subtitle="The Lineage of the Atelier"
+      isHero
     />
     <InspirationStorySection
       title="A BEGINNING WE CARRY WITH US"
       description="Our story begins in Bulaq, Cairo, where Mostafa, our founder's father, spent a lifetime shaping wood by hand, with care and dedication that never left us. Today, that same spirit guides TRIANGLE WOOD, in the way we work with natural timber and the care we put into every floor we create."
-      image={getConnectedAssetUrl('Inspiration/Images/A BEGINNING WE CARRY WITH US.webp', rootsImage)}
+      image={getRequiredSupabaseAssetUrl('Inspiration/Images/A BEGINNING WE CARRY WITH US.webp')}
       imageAlt="Illustration of a craftsman shaping wood by hand"
       onOpenSampleModal={onOpenSampleModal}
     />
     <InspirationVideoSection
-      video={getConnectedAssetUrl('Inspiration/Videos/THE NAMES WE CARRY.mp4', namesVideo)}
+      video={getRequiredSupabaseAssetUrl('Inspiration/Videos/THE NAMES WE CARRY.mp4')}
+      poster={namesPoster}
       title="THE NAMES WE CARRY"
       subtitle="Inspired by the language, places and legacy of Ancient Egypt."
     >
@@ -145,24 +160,23 @@ export const InspirationPage: React.FC<InspirationPageProps> = ({
     <InspirationStorySection
       title="INSPIRED BY WHAT ENDURES"
       description="There is something about the beauty of ancient Egypt that has always stayed with us — the care of its craftsmen, the patience behind every detail and the desire to create things that stand the test of time. It is a spirit we share as a team at TRIANGLE WOOD, and one we love to bring into every detail of our work, even in the names and natural character of the woods we choose."
-      image={getConnectedAssetUrl('Inspiration/Images/INSPIRED BY WHAT ENDURES.webp', enduringImage)}
+      image={getRequiredSupabaseAssetUrl('Inspiration/Images/INSPIRED BY WHAT ENDURES.webp')}
       imageAlt="Illustration inspired by the architecture and hieroglyphs of ancient Egypt"
       onOpenSampleModal={onOpenSampleModal}
     />
     <InspirationVideoSection
-      video={getConnectedAssetUrl(
+      video={getRequiredSupabaseAssetUrl(
         'Inspiration/Videos/THE DEVOTION THAT TAKES WOOD FURTHER.mp4',
-        timberVideo,
       )}
+      poster={timberPoster}
       title="THE DEVOTION THAT TAKES WOOD FURTHER"
       subtitle="Timber Solutions"
     />
     <InspirationStorySection
       title="WHERE OUR LOVE FOR TIMBER TAKES US"
       description="Our love for timber has always taken us further, beyond the floor and into the spaces around us, inspiring us to create pergolas, bridges, staircases, outdoor seating, timber houses and much more, because we believe that wherever life meets architecture, there is a place for wood."
-      image={getConnectedAssetUrl(
+      image={getRequiredSupabaseAssetUrl(
         'Inspiration/Images/Monochrome Sketch of a Rustic Balcony House.webp',
-        rusticBalconyHouseImage,
       )}
       imageAlt="Monochrome sketch of a rustic balcony house"
       onOpenSampleModal={onOpenSampleModal}

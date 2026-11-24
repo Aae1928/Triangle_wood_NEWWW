@@ -1,43 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import { timberScenes, TimberScene } from '../data/timberContent';
-import { getConnectedAssetUrl, getSupabaseAssetEntries } from '../assets/images';
+import { getRequiredSupabaseAssetUrl, getSupabaseAssetEntries } from '../assets/images';
 import type { SitePage } from './Navbar';
-import walkwaysHero from '../assets/Walkways Hero.webp';
-import timberStructuresHero from '../assets/Timber Structures Hero.webp';
-import hero01 from '../assets/01 HERO.webp';
-import hero02 from '../assets/02 HERO.webp';
-import hero03 from '../assets/03 HERO.webp';
-import hero04 from '../assets/04 HERO.webp';
-import hero05 from '../assets/05 HERO.webp';
-import hero06 from '../assets/06 HERO.webp';
-import hero07 from '../assets/07 HERO.webp';
-import hero08 from '../assets/08 HERO.webp';
-import hero09 from '../assets/09 HERO.webp';
 import homeButtonImage from '../assets/Footer/Home button.png';
 
-const connectedWalkwaysHero = getConnectedAssetUrl(
+const connectedWalkwaysHero = getRequiredSupabaseAssetUrl(
   'Timber Solutions/Hero Images/Walkways Hero.webp',
-  walkwaysHero,
 );
-const connectedTimberStructuresHero = getConnectedAssetUrl(
+const connectedTimberStructuresHero = getRequiredSupabaseAssetUrl(
   'Timber Solutions/Hero Images/Timber Structures Hero.webp',
-  timberStructuresHero,
 );
 const connectedHeroImages = [
-  getConnectedAssetUrl('Timber Solutions/Hero Images/01 HERO.webp', hero01),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/02 HERO.webp', hero02),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/03 HERO.webp', hero03),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/04 HERO.webp', hero04),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/05 HERO.webp', hero05),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/06 HERO.webp', hero06),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/07 HERO.webp', hero07),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/08 HERO.webp', hero08),
-  getConnectedAssetUrl('Timber Solutions/Hero Images/09 HERO.webp', hero09),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/01 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/02 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/03 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/04 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/05 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/06 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/07 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/08 HERO.webp'),
+  getRequiredSupabaseAssetUrl('Timber Solutions/Hero Images/09 HERO.webp'),
 ];
 
 interface TimberSolutionsPageProps {
   initialProductName?: string | null;
+  isCatalogReady: boolean;
   onOpenSpecs: () => void;
   onOpenSustainability: () => void;
   onOpenSampleModal: () => void;
@@ -183,6 +171,7 @@ const TimberProduct: React.FC<{
   onNavigateHome: () => void;
 }> = ({ item, onBack, onQuote, onNavigateHome }) => {
   const { gallery } = item;
+  const [hasHeroLoaded, setHasHeroLoaded] = useState(false);
   const [selected, setSelected] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
@@ -349,6 +338,11 @@ const TimberProduct: React.FC<{
         <img
           src={heroSrc}
           alt={`${item.name} hero`}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setHasHeroLoaded(true)}
+          onError={() => setHasHeroLoaded(true)}
           className="h-full w-full object-cover"
         />
       </div>
@@ -412,12 +406,14 @@ const TimberProduct: React.FC<{
                       aria-hidden={isDuplicate}
                       tabIndex={isDuplicate ? -1 : 0}
                       draggable={false}
-                      className="aspect-[4/3] w-[50vw] flex-none overflow-hidden sm:w-[25vw]"
+                      className="aspect-[4/3] w-[50vw] flex-none overflow-hidden bg-[#f1f1ef] sm:w-[25vw]"
                     >
                       <img
-                        src={image.src}
+                        src={hasHeroLoaded ? image.src : undefined}
                         alt=""
-                        loading="lazy"
+                        loading="eager"
+                        fetchPriority="auto"
+                        decoding="async"
                         draggable={false}
                         className="h-full w-full object-cover transition-opacity hover:opacity-70"
                       />
@@ -490,13 +486,16 @@ const TimberProduct: React.FC<{
 
 export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
   initialProductName = null,
+  isCatalogReady,
   onOpenSpecs,
   onOpenSustainability,
   onOpenSampleModal,
   onOpenArchitectPortal,
   onNavigate,
 }) => {
-  const [selectedName, setSelectedName] = useState<string | null>(initialProductName);
+  const [selectedName, setSelectedName] = useState<string | null>(() =>
+    initialProductName ?? new URLSearchParams(window.location.search).get('product'),
+  );
   const items = createTimberItems();
   const heroOptions = connectedHeroImages;
   const [overviewHeroIndex, setOverviewHeroIndex] = useState(() => {
@@ -537,6 +536,16 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
   const overviewHero = heroOptions[overviewHeroIndex] ?? '';
   const selected = [...items.Outdoor, ...items.Indoor].find((item) => item.name === selectedName);
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selectedName) {
+      url.searchParams.set('product', selectedName);
+    } else {
+      url.searchParams.delete('product');
+    }
+    window.history.replaceState(window.history.state, '', url);
+  }, [selectedName]);
+
   const select = (name: string | null) => {
     setSelectedName(name);
     if (name && overviewHeroIndex >= heroOptions.length) setOverviewHeroIndex(0);
@@ -553,6 +562,8 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
           onQuote={onOpenSampleModal}
           onNavigateHome={() => onNavigate('home')}
         />
+      ) : selectedName && !isCatalogReady ? (
+        <div aria-hidden="true" className="h-[100svh] w-full bg-[#f1f1ef]" />
       ) : (
         <>
           <div className="relative h-[100svh] w-full overflow-hidden bg-[#f1f1ef]">
@@ -567,8 +578,8 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
                   src={src}
                   alt={index === overviewHeroIndex ? 'Timber Solutions' : ''}
                   aria-hidden={index !== overviewHeroIndex}
-                  loading="eager"
-                  fetchPriority="high"
+                  loading={index === overviewHeroIndex ? 'eager' : 'lazy'}
+                  fetchPriority={index === overviewHeroIndex ? 'high' : 'low'}
                   decoding="async"
                   className="h-full w-full flex-none object-cover"
                 />

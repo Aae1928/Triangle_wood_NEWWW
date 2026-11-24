@@ -4,6 +4,7 @@ import { ColorSidebar } from './ColorSidebar';
 import { SceneGallery, SceneItem } from './SceneGallery';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import { findWoodRender, type WoodImplementation } from '../assets/images';
+import { useAfterFirstPaint } from '../hooks/useAfterFirstPaint';
 import type { SitePage } from './Navbar';
 
 interface CollectionPageProps {
@@ -35,6 +36,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
   isHeroImageOnly,
   onHeroImageOnlyChange,
 }) => {
+  const canLoadHeroImage = useAfterFirstPaint();
   const activePatternId = selectedPatternId;
   const activeImplementation = (
     PATTERNS.find(({ id }) => id === activePatternId)?.name ?? 'WIDE PLANK'
@@ -67,9 +69,10 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
           <div className="absolute inset-0 z-0">
             <img
               key={heroRender?.src}
-              src={heroRender?.src}
+              src={canLoadHeroImage ? heroRender?.src : undefined}
               alt={`${currentColor.name} ${activeImplementation} architectural render`}
-              fetchPriority="high"
+              loading="lazy"
+              fetchPriority="low"
               decoding="async"
               className="absolute inset-0 block h-full w-full object-cover object-center"
             />
@@ -203,8 +206,9 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                       <img
                         src={boardRender.src}
                         alt={`${currentColor.name} ${implementation.toLowerCase()} flooring board`}
-                        loading="lazy"
-                        decoding="async"
+                        loading={implementation === 'CHEVRON' ? 'eager' : 'lazy'}
+                        fetchPriority={implementation === 'CHEVRON' ? 'high' : 'auto'}
+                        decoding={implementation === 'CHEVRON' ? 'sync' : 'async'}
                         className={`collection-board-float board-float block h-[70svh] max-h-[42rem] w-full object-contain ${
                           implementation === 'CHEVRON' ? 'chevron-board-enhanced' : ''
                         }`}
