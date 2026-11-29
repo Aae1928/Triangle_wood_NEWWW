@@ -117,23 +117,35 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenSampleModal}
-            className="min-h-11 cursor-pointer whitespace-nowrap rounded-none bg-[#ba8c62] px-1.5 py-2 text-[clamp(10px,0.5rem,1rem)] font-light uppercase tracking-[0.08em] text-white shadow-md transition-all hover:bg-[#a97d55] active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.2em]"
+            className="min-h-9 cursor-pointer whitespace-nowrap rounded-none bg-[#ba8c62] px-3 py-1 text-[clamp(10px,0.5rem,1rem)] font-light uppercase tracking-[0.08em] text-white shadow-md transition-all hover:bg-[#a97d55] active:scale-95 sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.2em]"
           >
             <span>REQUEST A QUOTE</span>
           </button>
 
           <button
             onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
-            className="cursor-pointer rounded-lg p-3 text-[#4b5563] hover:bg-white/60 hover:text-[#171717] xl:hidden"
+            className="cursor-pointer rounded-lg px-1 py-3 text-[#4b5563] hover:bg-white/60 hover:text-[#171717] xl:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="h-5 w-[95px]"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              viewBox="0 0 100 44"
+              aria-hidden="true"
+            >
               {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <>
+                  <path d="M34 4 66 40" />
+                  <path d="M66 4 34 40" />
+                </>
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path d="M2 2h96M2 22h96M2 42h96" />
               )}
             </svg>
           </button>
@@ -142,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="space-y-3 border-b border-[#e5e2dd] bg-white px-4 py-4 text-xs font-light uppercase tracking-widest xl:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="space-y-3 border-b border-[#e5e2dd] bg-white px-4 py-4 text-sm font-light uppercase tracking-widest xl:hidden">
           <button
             onClick={() => {
               onNavigate('home');
@@ -150,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="block min-h-11 w-full py-3 text-left text-[#2d2d2d] hover:text-[#8b7252]"
           >
-            Home Overview
+            HOME
           </button>
           <button
             onClick={() => {
@@ -159,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="block min-h-11 w-full py-3 text-left text-[#2d2d2d] hover:text-[#8b7252]"
           >
-            Flooring (16 Colours)
+            ENG WOOD FLOOR
           </button>
           <button
             onClick={() => {
@@ -168,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="block min-h-11 w-full py-3 text-left text-[#2d2d2d] hover:text-[#8b7252]"
           >
-            Parquetry
+            PARQUETRY
           </button>
           <button
             onClick={() => {
@@ -177,7 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="block min-h-11 w-full py-3 text-left text-[#2d2d2d] hover:text-[#8b7252]"
           >
-            Timber Solutions
+            TIMBER SOLUTIONS
           </button>
           <button
             onClick={() => {
@@ -186,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="block min-h-11 w-full py-3 text-left text-[#2d2d2d] hover:text-[#8b7252]"
           >
-            Inspiration
+            INSPIRATION
           </button>
         </nav>
       )}

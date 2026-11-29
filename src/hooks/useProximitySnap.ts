@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 export const useProximitySnap = () => {
   useEffect(() => {
     const snapSettleDelay = 500;
-    const snapVisibleFraction = 0.3;
     let scrollTimer: number | undefined;
     let snapFallbackTimer: number | undefined;
     let animationFrameId: number | undefined;
@@ -65,27 +64,38 @@ export const useProximitySnap = () => {
           if (rect.height <= 0) return;
 
           const sectionTop = scrollY + rect.top;
-          if (scrollDirection === 'down' && sectionTop <= scrollY + 1) {
-            if (fallbackTop === null || sectionTop > fallbackTop) fallbackTop = sectionTop;
-          } else if (scrollDirection === 'up' && sectionTop >= scrollY - 1) {
-            if (fallbackTop === null || sectionTop < fallbackTop) fallbackTop = sectionTop;
+          const sectionBottom = sectionTop + rect.height;
+          const sectionTarget = scrollDirection === 'down' && rect.height > viewportHeight + 1
+            ? sectionBottom - viewportHeight
+            : sectionTop;
+          const isSectionAhead = scrollDirection === 'down'
+            ? sectionBottom > scrollY + viewportHeight + 1
+            : sectionTop < scrollY - 1;
+          if (!isSectionAhead) {
+            if (
+              fallbackTop === null ||
+              (scrollDirection === 'down' && sectionTarget > fallbackTop) ||
+              (scrollDirection === 'up' && sectionTarget < fallbackTop)
+            ) {
+              fallbackTop = sectionTarget;
+            }
           }
 
-          const visibleHeight = Math.max(
-            0,
-            Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0),
-          );
-          if (visibleHeight / rect.height < snapVisibleFraction) return;
-
-          if (scrollDirection === 'down' && sectionTop > scrollY + 1) {
-            if (targetTop === null || sectionTop < targetTop) targetTop = sectionTop;
-          } else if (scrollDirection === 'up' && sectionTop < scrollY - 1) {
-            if (targetTop === null || sectionTop > targetTop) targetTop = sectionTop;
+          if (isSectionAhead) {
+            if (
+              targetTop === null ||
+              (scrollDirection === 'down' && sectionTarget < targetTop) ||
+              (scrollDirection === 'up' && sectionTarget > targetTop)
+            ) {
+              targetTop = sectionTarget;
+            }
           }
         });
 
         const snapTargetTop = targetTop ?? fallbackTop;
         if (snapTargetTop === null || Math.abs(snapTargetTop - scrollY) < 2) return;
+        // Only snap when already close to the edge; otherwise the user is reading mid-section.
+        if (Math.abs(snapTargetTop - scrollY) > viewportHeight * 0.25) return;
 
         snapInProgress = true;
         const startY = scrollY;
@@ -101,7 +111,9 @@ export const useProximitySnap = () => {
               ? 4 * progress * progress * progress
               : 1 - Math.pow(-2 * progress + 2, 3) / 2;
           window.scrollTo({
-            top: startY + (snapTargetTop - startY) * easedProgress,
+            top: progress === 1
+              ? snapTargetTop
+              : startY + (snapTargetTop - startY) * easedProgress,
             behavior: 'instant',
           });
 

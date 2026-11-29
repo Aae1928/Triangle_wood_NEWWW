@@ -357,7 +357,7 @@ const TimberProduct: React.FC<{
           </p>
         </div>
         <div className="text-xs leading-relaxed text-[#171717]">
-          <h2 className="font-display-brand mb-1 font-light uppercase">Material Description</h2>
+          <h2 className="font-display-brand mb-1 font-semibold uppercase">Material Description</h2>
           <p className={`font-display-brand font-light ${item.heroScene ? '' : 'text-[#9ca3af]'}`}>
             {item.heroScene?.description ?? 'Description coming soon.'}
           </p>
@@ -568,7 +568,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
         <>
           <div className="relative h-[100svh] w-full overflow-hidden bg-[#f1f1ef]">
             <div
-              className="flex h-full transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+              className="flex h-full transition-transform duration-[2000ms] ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${overviewHeroIndex * 100}%)` }}
               onTransitionEnd={handleOverviewHeroTransitionEnd}
             >

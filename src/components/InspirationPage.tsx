@@ -92,8 +92,8 @@ const InspirationStorySection: React.FC<InspirationStorySectionProps> = ({
   imageAlt,
   onOpenSampleModal,
 }) => (
-  <section className="proximity-snap-section grid h-auto min-h-[100svh] w-full grid-rows-[minmax(50svh,auto)_minmax(50svh,auto)] bg-white lg:h-[100svh] lg:min-h-[100svh] lg:grid-rows-1 lg:grid-cols-2">
-    <div className="flex min-h-0 flex-col justify-center px-6 py-6 sm:px-12 lg:px-[12%]">
+  <section className="proximity-snap-section grid h-[100svh] min-h-[100svh] w-full grid-rows-[minmax(0,0.65fr)_minmax(0,1.35fr)] overflow-hidden bg-white lg:grid-rows-1 lg:grid-cols-2">
+    <div className="flex min-h-0 flex-col justify-center overflow-hidden px-4 py-0 sm:px-12 lg:px-[12%]">
       {eyebrow && (
         <span className="mb-3 text-[0.65rem] font-light uppercase tracking-[0.22em] text-[#8b7252] sm:text-xs">
           {eyebrow}
@@ -102,17 +102,17 @@ const InspirationStorySection: React.FC<InspirationStorySectionProps> = ({
       <h2 className="max-w-xl text-2xl font-semibold leading-[1.05] tracking-[0.04em] text-[#171717] sm:text-4xl lg:text-5xl">
         {title}
       </h2>
-      <p className="mt-0 max-w-xl text-lg font-light leading-relaxed text-[#4b5563] sm:mt-2 sm:text-xl sm:leading-8 lg:text-2xl">
+      <p className="mt-0 max-w-xl overflow-hidden text-sm font-light leading-relaxed text-[#4b5563] sm:mt-2 sm:text-xl sm:leading-8 lg:text-2xl">
         {description}
       </p>
     </div>
 
-    <div className="flex min-h-0 flex-col items-center px-6 pb-6 sm:px-12 sm:pb-10 lg:justify-center lg:px-[8%] lg:py-10">
-      <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="min-h-0 w-full flex-1 object-contain py-3 sm:py-6" />
+    <div className="flex min-h-0 -translate-y-12 flex-col items-center overflow-hidden px-3 pb-1 sm:px-12 sm:pb-10 lg:translate-y-0 lg:justify-center lg:px-[8%] lg:py-10">
+      <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="min-h-0 w-full flex-1 object-contain py-0 sm:py-6" />
       <button
         type="button"
         onClick={onOpenSampleModal}
-        className="mt-3 w-full max-w-2xl bg-[#171717] px-6 py-3 text-[clamp(18px,0.9rem,1.8rem)] font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#8b7252] sm:py-4 sm:text-[clamp(20px,1rem,2rem)]"
+        className="mt-1 w-full max-w-2xl shrink-0 bg-[#171717] px-6 py-1.5 text-sm font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#8b7252] sm:mt-3 sm:py-4 sm:text-[clamp(20px,1rem,2rem)]"
       >
         REQUEST A QUOTE
       </button>
