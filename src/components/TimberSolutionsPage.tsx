@@ -506,7 +506,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
     if (selectedName || heroOptions.length < 2) return;
     const timer = window.setInterval(() => {
       setOverviewHeroIndex((index) => index + 1);
-    }, 1500);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [heroOptions.length, selectedName]);
   useEffect(() => {
@@ -568,7 +568,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
         <>
           <div className="relative h-[100svh] w-full overflow-hidden bg-[#f1f1ef]">
             <div
-              className="flex h-full transition-transform duration-[2000ms] ease-in-out motion-reduce:transition-none"
+              className="flex h-full transition-transform duration-[3000ms] ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${overviewHeroIndex * 100}%)` }}
               onTransitionEnd={handleOverviewHeroTransitionEnd}
             >

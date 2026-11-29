@@ -252,14 +252,14 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                   </div>
                   <div className="rounded-2xl bg-white py-3">
                     {boardRender && (
-                      <div className="flex h-[min(50svh,24rem)] w-full items-center justify-center overflow-hidden sm:h-[70svh] sm:max-h-[42rem]">
+                      <div className="relative z-10 flex h-[min(50svh,24rem)] w-full items-center justify-center overflow-visible sm:h-[70svh] sm:max-h-[42rem]">
                         <img
                           src={boardRender.src}
                           alt={`${currentColor.name} ${implementation.toLowerCase()} flooring board`}
                           loading={implementation === 'CHEVRON' ? 'eager' : 'lazy'}
                           fetchPriority={implementation === 'CHEVRON' ? 'high' : 'auto'}
                           decoding={implementation === 'CHEVRON' ? 'sync' : 'async'}
-                          className={`collection-board-float board-float block h-[70%] max-h-[45svh] w-[70%] object-contain sm:h-full sm:max-h-[42rem] sm:w-full ${
+                          className={`collection-board-float board-float relative z-10 block h-[70%] max-h-[45svh] w-[70%] object-contain sm:h-full sm:max-h-[42rem] sm:w-full ${
                             implementation === 'CHEVRON' ? 'chevron-board-enhanced' : ''
                           }`}
                         />
