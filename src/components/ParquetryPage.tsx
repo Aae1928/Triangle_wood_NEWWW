@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
 import { parquetryEntries } from '../data/parquetryContent';
 import { getSupabaseAssetEntries, getSupabaseAssetUrl } from '../assets/images';
@@ -43,8 +43,22 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
   onOpenArchitectPortal,
   onNavigate,
 }) => {
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(initialProductName);
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(() =>
+    new URLSearchParams(window.location.search).get('product') ?? initialProductName,
+  );
   const canLoadHeroImage = useAfterFirstPaint();
+
+  useEffect(() => {
+    const syncSelectedProduct = () => {
+      const productName = new URLSearchParams(window.location.search).get('product');
+      setSelectedProduct(productName ?? initialProductName);
+      if (productName) window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+
+    syncSelectedProduct();
+    window.addEventListener('popstate', syncSelectedProduct);
+    return () => window.removeEventListener('popstate', syncSelectedProduct);
+  }, [initialProductName]);
 
   const product = parquetryEntries.find((entry) => entry.name === selectedProduct);
   const classes = [...new Set(parquetryEntries.map((entry) => entry.classKey))].map((key) => ({
@@ -78,11 +92,17 @@ export const ParquetryPage: React.FC<ParquetryPageProps> = ({
 
   const showProduct = (name: string) => {
     setSelectedProduct(name);
+    const url = new URL(window.location.href);
+    url.searchParams.set('product', name);
+    window.history.pushState({ parquetryProduct: name }, '', url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const showCatalog = () => {
     setSelectedProduct(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('product');
+    window.history.pushState({ parquetryProduct: null }, '', url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

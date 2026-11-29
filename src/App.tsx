@@ -136,7 +136,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setCurrentPage(getPageFromLocation());
-      setSearchParquetryProduct(null);
+      setSearchParquetryProduct(new URLSearchParams(window.location.search).get('product'));
       setSearchTimberProduct(null);
       setNavNonce((nonce) => nonce + 1);
     };
