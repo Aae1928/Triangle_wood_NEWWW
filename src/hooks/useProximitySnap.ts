@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 export const useProximitySnap = () => {
   useEffect(() => {
-    const snapSettleDelay = 500;
+    const snapSettleDelay = 350;
     let scrollTimer: number | undefined;
     let snapFallbackTimer: number | undefined;
     let animationFrameId: number | undefined;
@@ -94,15 +94,15 @@ export const useProximitySnap = () => {
 
         const snapTargetTop = targetTop ?? fallbackTop;
         if (snapTargetTop === null || Math.abs(snapTargetTop - scrollY) < 2) return;
-        // Only snap when already close to the edge; otherwise the user is reading mid-section.
-        if (Math.abs(snapTargetTop - scrollY) > viewportHeight * 0.25) return;
+        // Keep mid-section reading comfortable while making section-edge snapping stronger.
+        if (Math.abs(snapTargetTop - scrollY) > viewportHeight * 0.4) return;
 
         snapInProgress = true;
         const startY = scrollY;
         const startTime = performance.now();
         const snapDuration = Math.min(
-          500,
-          Math.max(180, (Math.abs(snapTargetTop - startY) / viewportHeight) * 400),
+          650,
+          Math.max(220, (Math.abs(snapTargetTop - startY) / viewportHeight) * 520),
         );
         const animateSnap = (now: number) => {
           const progress = Math.min((now - startTime) / snapDuration, 1);
