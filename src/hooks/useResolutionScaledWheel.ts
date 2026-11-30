@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 
-const REFERENCE_WIDTH = 1920;
-const REFERENCE_HEIGHT = 1080;
 const LINE_HEIGHT = 16;
 const SCROLL_EPSILON = 0.5;
 
@@ -26,15 +24,8 @@ export const useResolutionScaledWheel = () => {
       const lineScale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? LINE_HEIGHT : 1;
       const pageScaleX = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerWidth : 1;
       const pageScaleY = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
-      const scaleX = event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-        ? 1
-        : window.innerWidth / REFERENCE_WIDTH;
-      const scaleY = event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-        ? 1
-        : window.innerHeight / REFERENCE_HEIGHT;
-
-      let remainingX = event.deltaX * lineScale * pageScaleX * scaleX;
-      let remainingY = event.deltaY * lineScale * pageScaleY * scaleY;
+      let remainingX = event.deltaX * lineScale * pageScaleX;
+      let remainingY = event.deltaY * lineScale * pageScaleY;
       let element = target;
 
       while (
