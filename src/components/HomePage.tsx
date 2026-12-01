@@ -63,7 +63,9 @@ const clickSystemStories: HomeStory[] = [
       'The TRIANGLE WOOD Click System™ brings each board securely together, creating a dependable connection designed to stay beautifully in place.',
     video: getRequiredSupabaseAssetUrl('Home/Videos/A CONNECTION YOU CAN TRUST.mp4'),
     videoPoster: connectionPoster,
-    image: getRequiredSupabaseAssetUrl('Home/Images/VIDEO FINGERS CLICK.png'),
+    image: getRequiredSupabaseAssetUrl(
+      'Home/Images/IMAGE FINGERS CLICK ARCHITECTURAL LINE ART.webp',
+    ),
     imageAlt: 'Wood flooring boards arranged to show their connection',
     logo: clickSystemLogo,
   },
