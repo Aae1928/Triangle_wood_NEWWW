@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { getRequiredSupabaseAssetUrl } from '../assets/images';
+import type { WoodColor } from '../data/woodData';
+import { ColourRuler } from './ColourRuler';
 
 const headerLogo = getRequiredSupabaseAssetUrl('Logo/logo.png');
 
@@ -10,6 +12,8 @@ interface NavbarProps {
   onNavigate: (page: SitePage, sectionId?: string) => void;
   onOpenSampleModal: () => void;
   onOpenSearchModal: () => void;
+  currentColorId?: string;
+  onSelectColor?: (color: WoodColor) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -17,12 +21,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   onOpenSampleModal,
   onOpenSearchModal,
+  currentColorId,
+  onSelectColor,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed left-0 top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e5e2dd]">
-      <div className="flex h-[clamp(60px,3rem,6rem)] w-full min-w-0 items-center justify-between gap-1 px-1 sm:h-[clamp(76px,3.8rem,7.6rem)] sm:gap-6 sm:px-3 lg:h-[clamp(92px,4.6rem,9.2rem)] lg:px-5">
+    <header className="fixed left-0 top-0 z-40 w-full">
+      <div className="flex bg-white/95 backdrop-blur-md border-b border-[#e5e2dd] h-[clamp(60px,3rem,6rem)] w-full min-w-0 items-center justify-between gap-1 px-1 sm:h-[clamp(76px,3.8rem,7.6rem)] sm:gap-6 sm:px-3 lg:h-[clamp(92px,4.6rem,9.2rem)] lg:px-5">
         <button
           onClick={() => onNavigate('home')}
           className="flex shrink-0 cursor-pointer items-center justify-start transition-opacity hover:opacity-90"
@@ -201,6 +207,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             INSPIRATION
           </button>
         </nav>
+      )}
+      {currentPage === 'collection' && currentColorId && onSelectColor && (
+        <ColourRuler currentColorId={currentColorId} onSelectColor={onSelectColor} />
       )}
     </header>
   );

@@ -1,9 +1,13 @@
 import React, { useEffect } from 'react';
-import { WoodColor, WOOD_COLORS, PATTERNS } from '../data/woodData';
+import { WoodColor, PATTERNS } from '../data/woodData';
 import { ColorSidebar } from './ColorSidebar';
 import { SceneGallery, SceneItem } from './SceneGallery';
 import { TechnicalInfoFooter } from './TechnicalInfoFooter';
-import { findWoodRender, type WoodImplementation } from '../assets/images';
+import {
+  findWoodRender,
+  getWoodRenderFallbackSrc,
+  type WoodImplementation,
+} from '../assets/images';
 import { useAfterFirstPaint } from '../hooks/useAfterFirstPaint';
 import type { SitePage } from './Navbar';
 
@@ -176,48 +180,6 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
           </div>
         </div>
 
-        {/* Mobile / Tablet Horizontal 16 Colours Strip */}
-        <div className="xl:hidden h-[70px] w-full overflow-hidden border-y border-[#e5e2dd] bg-white px-4">
-          <div className="flex h-full w-max animate-[colour-ruler-right_60s_linear_infinite] items-center">
-            {[0, 1].map((setIndex) => (
-              <div
-                key={setIndex}
-                className={`flex min-w-max items-center gap-3 pr-3 ${
-                  setIndex === 1 ? 'pl-3' : ''
-                }`}
-                aria-hidden={setIndex === 1}
-              >
-                {WOOD_COLORS.map((w) => (
-                  <button
-                    key={w.id}
-                    type="button"
-                    onClick={() => onSelectColor(w)}
-                    tabIndex={setIndex === 0 ? 0 : -1}
-                    className={`flex min-h-12 items-center gap-3 rounded-lg px-3 py-1 text-sm transition-all ${
-                      setIndex === 0 ? 'cursor-pointer' : 'pointer-events-none'
-                    } ${
-                      currentColor.id === w.id
-                        ? 'border border-white/40 bg-white/10 font-semibold text-black'
-                        : 'text-black hover:bg-white/10 hover:text-black'
-                    }`}
-                  >
-                    <span
-                      className="h-8 w-8 shrink-0 rounded border border-black/20"
-                      style={{ backgroundColor: w.sampleHex }}
-                    />
-                    <span className="truncate text-sm uppercase tracking-wider">
-                      {w.name}
-                    </span>
-                    {currentColor.id === w.id && (
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8BD8F]" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Content Body Sections */}
         <main className="w-full py-16 xl:pl-64 space-y-24">
           {PATTERNS.map((pattern, index) => {
@@ -229,6 +191,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
               index === 0 ? 'the-board-section' : `the-board-section-${pattern.id}`;
             const gallerySectionId =
               index === 0 ? 'scenes-section' : `scenes-section-${pattern.id}`;
+
+            const fallbackSrc = boardRender ? getWoodRenderFallbackSrc(boardRender) : undefined;
 
             return (
               <div key={pattern.id} className="space-y-6">
@@ -255,6 +219,11 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                       <div className="relative z-10 flex h-[min(50svh,24rem)] w-full items-center justify-center overflow-visible sm:h-[70svh] sm:max-h-[42rem]">
                         <img
                           src={boardRender.src}
+                          onError={(event) => {
+                            if (fallbackSrc && event.currentTarget.src !== fallbackSrc) {
+                              event.currentTarget.src = fallbackSrc;
+                            }
+                          }}
                           alt={`${currentColor.name} ${implementation.toLowerCase()} flooring board`}
                           loading={implementation === 'CHEVRON' ? 'eager' : 'lazy'}
                           fetchPriority={implementation === 'CHEVRON' ? 'high' : 'auto'}

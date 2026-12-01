@@ -78,9 +78,10 @@ export const setSupabaseImageSources = (
       ? image.filename.replace(/\.[^.]+$/, '.png')
       : image.filename;
     const transparentPath = `transparent-3d/${folder}/${transparentFilename}`;
+    const transparentSrc = getPublicStorageUrl(image.bucketName, transparentPath);
     woodRenderAssets.push({
       src: tag === '3D'
-        ? getPublicStorageUrl(image.bucketName, transparentPath)
+        ? transparentSrc
         : image.src,
       filename: image.filename,
       color,
@@ -89,6 +90,16 @@ export const setSupabaseImageSources = (
       sceneNumber: sceneNumber ? Number(sceneNumber) : null,
     });
   }
+};
+
+export const getWoodRenderFallbackSrc = (asset: WoodRenderAsset): string | undefined => {
+  const image = supabaseImages.find(
+    ({ filename, bucketName, storagePath }) =>
+      bucketName === 'Images' &&
+      filename === asset.filename &&
+      storagePath.toUpperCase().startsWith('16 COLOURS/'),
+  );
+  return image?.src;
 };
 
 export const getSupabaseAssetUrl = (storagePath: string): string | undefined => {

@@ -247,6 +247,8 @@ export default function App() {
           onNavigate={handleNavigate}
           onOpenSampleModal={openSampleModal}
           onOpenSearchModal={openSearchModal}
+          currentColorId={currentColor.id}
+          onSelectColor={setCurrentColor}
         />
       </div>
 
