@@ -94,15 +94,15 @@ export const useProximitySnap = () => {
 
         const snapTargetTop = targetTop ?? fallbackTop;
         if (snapTargetTop === null || Math.abs(snapTargetTop - scrollY) < 2) return;
-        // Keep mid-section reading comfortable while making section-edge snapping stronger.
-        if (Math.abs(snapTargetTop - scrollY) > viewportHeight * 0.45) return;
+        // Catch section edges from farther away while leaving mid-section reading undisturbed.
+        if (Math.abs(snapTargetTop - scrollY) > viewportHeight * 0.7) return;
 
         snapInProgress = true;
         const startY = scrollY;
         const startTime = performance.now();
         const snapDuration = Math.min(
           1000,
-          Math.max(350, (Math.abs(snapTargetTop - startY) / viewportHeight) * 800),
+          Math.max(450, (Math.abs(snapTargetTop - startY) / viewportHeight) * 950),
         );
         const animateSnap = (now: number) => {
           const progress = Math.min((now - startTime) / snapDuration, 1);
