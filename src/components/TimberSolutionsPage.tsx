@@ -498,6 +498,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
   );
   const items = createTimberItems();
   const heroOptions = connectedHeroImages;
+  const overviewHeroTrackRef = useRef<HTMLDivElement>(null);
   const [overviewHeroIndex, setOverviewHeroIndex] = useState(() => {
     if (!heroOptions.length) return 0;
     return Math.floor(Math.random() * heroOptions.length);
@@ -505,18 +506,30 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
   useEffect(() => {
     if (selectedName || heroOptions.length < 2) return;
     const timer = window.setInterval(() => {
-      setOverviewHeroIndex((index) => index + 1);
+      setOverviewHeroIndex((index) => Math.min(index + 1, heroOptions.length));
     }, 3000);
     return () => window.clearInterval(timer);
   }, [heroOptions.length, selectedName]);
+
+  const resetOverviewHero = () => {
+    const track = overviewHeroTrackRef.current;
+    if (!track) return;
+    track.style.transition = 'none';
+    setOverviewHeroIndex(0);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => track.style.removeProperty('transition'));
+    });
+  };
+
   useEffect(() => {
-    if (
-      overviewHeroIndex === heroOptions.length &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setOverviewHeroIndex(0);
+    if (selectedName || overviewHeroIndex !== heroOptions.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      resetOverviewHero();
+      return;
     }
-  }, [heroOptions.length, overviewHeroIndex]);
+    const timer = window.setTimeout(resetOverviewHero, 3200);
+    return () => window.clearTimeout(timer);
+  }, [heroOptions.length, overviewHeroIndex, selectedName]);
   const handleOverviewHeroTransitionEnd = (
     event: React.TransitionEvent<HTMLDivElement>,
   ) => {
@@ -528,10 +541,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
       return;
     }
 
-    const track = event.currentTarget;
-    track.style.transition = 'none';
-    setOverviewHeroIndex(0);
-    window.requestAnimationFrame(() => track.style.removeProperty('transition'));
+    resetOverviewHero();
   };
   const overviewHero = heroOptions[overviewHeroIndex] ?? '';
   const selected = [...items.Outdoor, ...items.Indoor].find((item) => item.name === selectedName);
@@ -568,6 +578,7 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
         <>
           <div className="relative h-[100svh] w-full overflow-hidden bg-[#f1f1ef]">
             <div
+              ref={overviewHeroTrackRef}
               className="flex h-full transition-transform duration-[3000ms] ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${overviewHeroIndex * 100}%)` }}
               onTransitionEnd={handleOverviewHeroTransitionEnd}
@@ -578,9 +589,10 @@ export const TimberSolutionsPage: React.FC<TimberSolutionsPageProps> = ({
                   src={src}
                   alt={index === overviewHeroIndex ? 'Timber Solutions' : ''}
                   aria-hidden={index !== overviewHeroIndex}
-                  loading={index === overviewHeroIndex ? 'eager' : 'lazy'}
+                  loading={index === overviewHeroIndex || index === overviewHeroIndex + 1 ? 'eager' : 'lazy'}
                   fetchPriority={index === overviewHeroIndex ? 'high' : 'low'}
                   decoding="async"
+                  onError={() => console.error(`Failed to load timber hero image: ${src}`)}
                   className="h-full w-full flex-none object-cover"
                 />
               ))}
